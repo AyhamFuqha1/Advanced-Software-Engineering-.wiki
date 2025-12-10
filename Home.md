@@ -3,17 +3,13 @@
 ## Quick Links
 - [[Getting Started]]
 - [[API Documentation]]
-- [[Development Guide]]
-- [[Deployment]]
-- [[Database Guide]]
-- [[Troubleshooting]]
 
 ## Project Overview
 **Tech Stack:**
-- Backend: [Your Framework, e.g., Express.js, Django]
-- Database: [Your Database, e.g., PostgreSQL, MongoDB]
-- API: REST/GraphQL
-- Authentication: JWT/OAuth
+- Backend: [Next.js]
+- Database: [PostgreSQL]
+- API: REST
+- Authentication: JWT
 
 **Features:**
 - Feature 1
