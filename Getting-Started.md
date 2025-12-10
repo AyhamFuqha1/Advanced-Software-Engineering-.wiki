@@ -4,21 +4,28 @@
 
 ## Prerequisites
 - Node.js 18+ / Python 3.9+ / [Your Runtime]
-- [Your Database] installed
+- Postgres installed
 - Git
 
 ## Installation
 
 ### 1. Clone Repository
 ```bash
-git clone https://github.com/yourusername/yourproject.git
-cd yourproject
+git clone https://github.com/AyhamFuqha1/Advanced-Software-Engineering-.git
+cd Advanced-Software-Engineering-
+
+
 
 
 src/
-├── controllers/     # Request handlers
-├── models/          # Database models
-├── routes/          # API routes
-├── middleware/      # Custom middleware
-├── services/        # Business logic
-└── config/          # Configuration
+├── auth
+├── doctors
+├── patients
+├── donations
+├── medical-ngos
+├── health_alerts
+├── translation
+├── inventory
+├── reservations
+├── anonymous_therapy_chats
+└── ...
