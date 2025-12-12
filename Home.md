@@ -96,7 +96,6 @@ JWT authentication + role-based guards to secure all modules.
 
 External API Layer
 - disease.sh → fetch health statistics for alerts
-- LibreTranslate → auto-translate medical text
 
 Why This Architecture?
 - Clear separation of responsibilities
