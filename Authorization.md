@@ -42,7 +42,7 @@ Roles Decorator
 
 Used to tag endpoints with allowed roles:
 
-## @Roles('admin')
+ @Roles('admin')
 
 RolesGuard
 
