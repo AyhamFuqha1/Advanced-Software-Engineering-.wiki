@@ -12,7 +12,6 @@ Main configuration parameters:
 - Host: localhost
 - Port: 3306
 - ORM: TypeORM
-- Synchronization: disabled (migrations-based)
 
 ## Connection Settings
 Database connection is configured inside the main application module using TypeORM.
