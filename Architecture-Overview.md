@@ -52,12 +52,12 @@ In NestJS, routing is handled automatically through the Controller decorators (@
 
 Maps each HTTP request to the correct Controller method.
 
-Middleware:
+### Middleware:
 
 Optional logic that runs before request handlers.
 (We did not add custom middleware in this project, but NestJS supports it if needed.)
 
-Config:
+### Config:
 
 Stores environment variables and application settings (ex: database configuration inside app.module.ts).
 Ensures clean and organized configuration management across the application.
@@ -67,7 +67,7 @@ Organized Codebase:
 
 MVC ensures a structured and maintainable project. Each part of the system has a clear purpose, making it easy to expand and navigate.
 
-Scalability:
+### Scalability:
 
 The modular nature of MVC (Models, Controllers, Services) allows easy scaling of the application. New features can be added without affecting existing functionality.
 
@@ -80,6 +80,6 @@ Services handle logic
 Models handle data
 This separation reduces complexity and improves testability.
 
-Reusability:
+### Reusability:
 
 Business logic inside Services can be reused across multiple Controllers or modules.
