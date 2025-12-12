@@ -1,11 +1,12 @@
 HealthPal – Backend Project Documentation
 
 
-Quick Links:
-- [Getting Started](../Getting-Started)
-- [API Documentation](../API-Documentation)
-- [API Integration Guide](../API-Integration-Guide)
-- [Database Guide](../Database-Guide)
+Quick Links
+- [Getting Started](Getting-Started)
+- [API Documentation](API-Documentation)
+- [API Integration Guide](API-Integration-Guide)
+- [Database Guide](Database-Guide)
+
 
 
 Project Overview :
