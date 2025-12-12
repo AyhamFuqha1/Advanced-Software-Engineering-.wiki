@@ -5,7 +5,7 @@ Authorization in HealthPal is Role-Based Access Control (RBAC), ensuring each us
 
 This prevents unauthorized data access and maintains system security.
 
-Role-Based Access Flow
+## Role-Based Access Flow
 1) User logs in
 
 They receive a JWT that contains their role.
@@ -25,7 +25,7 @@ Does this endpoint require a specific role?
 If the role matches → request continues.
 If not → system returns:
 
-403 Forbidden
+## 403 Forbidden
 
 Roles Implemented
 
@@ -42,7 +42,7 @@ Roles Decorator
 
 Used to tag endpoints with allowed roles:
 
-@Roles('admin')
+## @Roles('admin')
 
 RolesGuard
 
@@ -57,7 +57,7 @@ Grants or denies access accordingly
 JWT Auth Guard
 
 Ensures the user is authenticated before checking their permissions:
-
+----------
 @UseGuards(JwtAuthGuard, RolesGuard)
 
 Example from the Project
@@ -68,7 +68,7 @@ Admin-only route:
 getAllAlerts() {
   return this.healthAlertsService.findAll();
 }
-
+--------
 Doctor-only route:
 @Roles('doctor')
 @UseGuards(JwtAuthGuard, RolesGuard)
@@ -76,6 +76,9 @@ Doctor-only route:
 createAlert() {
   return this.healthAlertsService.create();
 }
+
+
+
 
 Why Use Authorization?
  Protects sensitive medical data
