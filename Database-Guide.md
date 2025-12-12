@@ -77,6 +77,6 @@ Revert last migration:
 yarn typeorm migration:revert
 
 Show migration status:
-yarn typeorm migration:show
 
+<img width="2593" height="2185" alt="reprt_finsh drawio" src="https://github.com/user-attachments/assets/95a18b58-425e-4eda-b17e-d240b33d0327" />
 
