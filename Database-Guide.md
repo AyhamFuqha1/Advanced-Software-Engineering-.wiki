@@ -1,92 +1,83 @@
 # Database Guide
 
 ## Overview
-HealthPal uses **MySQL 8.0+** with **TypeORM** as the Object-Relational Mapper. The database manages healthcare entities including patients, doctors, donors, NGOs, medical missions, workshops, reservations, therapy chats, health alerts, and inventory.
+The HealthPal backend uses a relational MySQL database designed to support modular healthcare operations.
+The schema is structured to ensure data integrity, scalability, and clear relationships between system modules.
 
 ## Database Configuration
+The system uses MySQL with TypeORM as the ORM layer.
 
-### Connection Settings
-```bash
-DB_HOST=localhost
-DB_PORT=3306
-DB_USER=root
-DB_PASSWORD=momoali2003
-DB_NAME=healthpal
-```
+Main configuration parameters:
+- Database: healthpal
+- Host: localhost
+- Port: 3306
+- ORM: TypeORM
+- Synchronization: disabled (migrations-based)
 
-# Database Schema (ERD)
+## Connection Settings
+Database connection is configured inside the main application module using TypeORM.
+Environment variables are used to store sensitive credentials such as username and password.
+
+## Database Schema (ERD)
+The ERD represents all core entities and their relationships, including:
+- Patients
+- Doctors
+- Donors
+- Medical NGOs
+- Reservations
+- Donations
+- Health Alerts
+- Workshops
+- Support Groups
+- Anonymous Therapy Chats
+- Translations
+- Medical Missions
+- Inventory
+- and more----
+
+The ERD file is available in the documentation folder.
 
 ## Core Entities
-Patients - Healthcare recipients
+Each module has its own entity mapped using TypeORM decorators.
+Primary keys and foreign keys are enforced to maintain referential integrity.
 
-Doctors - Medical professionals
+Examples of entity relationships:
+- A patient can have multiple reservations
+- A reservation can have multiple translations
+- NGOs are linked to workshops and health alerts
+- Doctors can participate in medical missions
 
-Donors - Financial contributors
+## Database Setup Commands
 
-Medical NGOs - Healthcare organizations
+### Initial Setup
+Install MySQL if not already installed.
 
-Anonymous Therapy Chats - Mental health support
-
-##Operational Entities
-Reservations - Appointment scheduling
-
-Donation Requests - Fundraising needs
-
-Health Alerts - Disease outbreak data
-
-Inventory - Medical supply management
-
-Workshops - Educational sessions
-
-Medical Missions - Outreach programs
-
-Translation - Multilingual support
-
-(Full ERD available at: docs/reprt_finsh.drawio.png)
-
-
-# Database Setup Commands
-## Initial Setup
-### 1. Install MySQL (if not installed)
-[Ubuntu/Debian:]
-sudo apt update
-sudo apt install mysql-server
-sudo mysql_secure_installation
-
-### 2. Login to MySQL
-sudo mysql -u root -p
-
-### 3. Create database (from your README configuration)
+Create the database:
 CREATE DATABASE healthpal;
-USE healthpal;
 
-### 4. Exit MySQL
-EXIT;
-Development Setup with TypeORM
-bash
-## Install dependencies
+
+## Install Dependencies
+Install all backend dependencies:
 yarn install
 
-## Configure environment
-cp .env.example .env
-# Edit .env with your MySQL credentials
+## Configure Environment
+Set your database credentials inside the environment configuration file.
 
-## Start development server
+## Start Development Server
+Run the backend server:
 yarn start:dev
-Migrations
-Generating Migrations
-bash
-## After modifying entities, generate migration
-yarn typeorm migration:generate -n AddNewFieldToPatients
 
-## Creates file: src/migrations/1234567890123-AddNewFieldToPatients.ts
-Running Migrations
-bash
-## Run all pending migrations
+## Migrations
+After modifying entities, generate migrations:
+yarn typeorm migration:generate src/migrations/InitMigration
+
+Run all pending migrations:
 yarn typeorm migration:run
 
-## Revert last migration
+Revert last migration:
 yarn typeorm migration:revert
 
-## Show migration status
+Show migration status:
 yarn typeorm migration:show
+
+
